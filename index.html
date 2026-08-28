@@ -163,6 +163,15 @@
                 </select>
             </div>
 
+            <div class="form-group">
+                <label for="sensiLevel">Nivel de Sensibilidad</label>
+                <select id="sensiLevel">
+                    <option value="alta">Alta</option>
+                    <option value="media" selected>Media</option>
+                    <option value="baja">Baja</option>
+                </select>
+            </div>
+
             <button onclick="generarSensibilidad()">Generar Sensibilidad</button>
         </div>
 
@@ -190,6 +199,7 @@
         function generarSensibilidad() {
             const device = document.getElementById('device').value;
             const playstyle = document.getElementById('playstyle').value;
+            const sensiLevel = document.getElementById('sensiLevel').value;
 
             let baseGeneral = 90;
             let baseRedDot = 85;
@@ -215,6 +225,23 @@
                 baseGeneral = Math.max(75, baseGeneral - 8);
                 baseRedDot = Math.max(70, baseRedDot - 6);
                 base4x = Math.max(70, base4x - 4);
+            }
+
+            // Ajustes por nivel de sensibilidad
+            if (sensiLevel === 'alta') {
+                baseGeneral = Math.min(100, baseGeneral + 8);
+                baseRedDot = Math.min(100, baseRedDot + 6);
+                base2x = Math.min(100, base2x + 5);
+                base4x = Math.min(100, base4x + 4);
+                baseSniper = Math.min(100, baseSniper + 6);
+                baseCamera = Math.min(100, baseCamera + 6);
+            } else if (sensiLevel === 'baja') {
+                baseGeneral = Math.max(40, baseGeneral - 8);
+                baseRedDot = Math.max(40, baseRedDot - 6);
+                base2x = Math.max(40, base2x - 5);
+                base4x = Math.max(40, base4x - 4);
+                baseSniper = Math.max(20, baseSniper - 6);
+                baseCamera = Math.max(30, baseCamera - 6);
             }
 
             // Mostrar resultados

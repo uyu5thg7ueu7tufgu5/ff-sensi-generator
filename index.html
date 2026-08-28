@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Sensibilidad Pro - Free Fire</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --accent: #f43f5e;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: var(--primary);
+            color: #0f172a;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            display: none;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+            font-size: 0.95rem;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-value {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .guide-section h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .guide-section ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .guide-section li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Generador de Sensibilidad</h1>
+            <p>Configuración optimizada para Free Fire</p>
+        </header>
+
+        <div class="card">
+            <div class="form-group">
+                <label for="device">Tipo de Dispositivo</label>
+                <select id="device">
+                    <option value="android-low">Android Gama Baja / Media</option>
+                    <option value="android-high">Android Gama Alta</option>
+                    <option value="ios">iPhone / iOS</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="playstyle">Estilo de Juego</label>
+                <select id="playstyle">
+                    <option value="rush">Rusher (Corta distancia / Movimiento rápido)</option>
+                    <option value="balanced">Equilibrado (Todo terreno)</option>
+                    <option value="precision">Precisión (Mediana / Larga distancia)</option>
+                </select>
+            </div>
+
+            <button onclick="generarSensibilidad()">Generar Sensibilidad</button>
+        </div>
+
+        <div class="card results" id="resultsCard">
+            <h3 style="margin-bottom: 15px; color: var(--primary);">Tus Valores Ideales</h3>
+            <div class="result-item"><span>General:</span> <span class="result-value" id="resGeneral">-</span></div>
+            <div class="result-item"><span>Mira Red Dot (Punto Rojo):</span> <span class="result-value" id="resRedDot">-</span></div>
+            <div class="result-item"><span>Mira 2X:</span> <span class="result-value" id="res2x">-</span></div>
+            <div class="result-item"><span>Mira 4X:</span> <span class="result-value" id="res4x">-</span></div>
+            <div class="result-item"><span>Mira Francotirador (AWM):</span> <span class="result-value" id="resSniper">-</span></div>
+            <div class="result-item"><span>Cámara (360):</span> <span class="result-value" id="resCamera">-</span></div>
+        </div>
+
+        <div class="card guide-section">
+            <h3>Guía Rápida de Adaptación</h3>
+            <ul>
+                <li><strong>Prueba en Entrenamiento:</strong> No entres directo a clasificatoria. Pasa al menos 15 minutos en la isla de entrenamiento practicando levantar mira con el botón de disparo.</li>
+                <li><strong>Ajusta el botón de disparo:</strong> Se recomienda un tamaño entre 42% y 52%, posicionado en la parte baja de la pantalla para tener mayor recorrido al alzar la mira.</li>
+                <li><strong>Controla el DPI (Opcional):</strong> Si usas Android, un DPI entre 550 y 600 suele complementar muy bien sensibilidades altas sin perder estabilidad.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function generarSensibilidad() {
+            const device = document.getElementById('device').value;
+            const playstyle = document.getElementById('playstyle').value;
+
+            let baseGeneral = 90;
+            let baseRedDot = 85;
+            let base2x = 88;
+            let base4x = 86;
+            let baseSniper = 50;
+            let baseCamera = 75;
+
+            // Ajustes por dispositivo
+            if (device === 'android-low') {
+                baseGeneral += 5;
+                baseRedDot += 4;
+            } else if (device === 'ios') {
+                baseGeneral -= 3;
+                baseRedDot -= 2;
+            }
+
+            // Ajustes por estilo de juego
+            if (playstyle === 'rush') {
+                baseGeneral = Math.min(100, baseGeneral + 6);
+                baseRedDot = Math.min(100, baseRedDot + 5);
+            } else if (playstyle === 'precision') {
+                baseGeneral = Math.max(75, baseGeneral - 8);
+                baseRedDot = Math.max(70, baseRedDot - 6);
+                base4x = Math.max(70, base4x - 4);
+            }
+
+            // Mostrar resultados
+            document.getElementById('resGeneral').innerText = Math.round(baseGeneral);
+            document.getElementById('resRedDot').innerText = Math.round(baseRedDot);
+            document.getElementById('res2x').innerText = Math.round(base2x);
+            document.getElementById('res4x').innerText = Math.round(base4x);
+            document.getElementById('resSniper').innerText = Math.round(baseSniper);
+            document.getElementById('resCamera').innerText = Math.round(baseCamera);
+
+            document.getElementById('resultsCard').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

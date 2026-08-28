@@ -14,242 +14,280 @@
             --text-muted: #94a3b8;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text);
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 600px;
-            width: 100%;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        header h1 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        select, input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background-color: #0f172a;
-            color: var(--text);
-            font-size: 1rem;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            background-color: var(--primary);
-            color: #0f172a;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        button:hover {
-            opacity: 0.9;
-        }
-
-        .results {
-            display: none;
-        }
-
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #334155;
-            font-size: 0.95rem;
-        }
-
-        .result-item:last-child {
-            border-bottom: none;
-        }
-
-        .result-value {
-            font-weight: bold;
-            color: var(--primary);
-        }
-
-        .guide-section h3 {
-            color: var(--accent);
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-        }
-
-        .guide-section ul {
-            padding-left: 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .guide-section li {
-            margin-bottom: 8px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); color: var(--text); padding: 20px; display: flex; justify-content: center; min-height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .container { max-width: 720px; width: 100%; }
+        header { text-align: center; margin-bottom: 20px; }
+        header h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 5px; }
+        header p { color: var(--text-muted); font-size: 0.95rem; }
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 18px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); margin-bottom: 16px; }
+        .form-group { margin-bottom: 12px; }
+        label { display:block; margin-bottom:6px; font-size:0.9rem; color:var(--text-muted); }
+        select, input[type="text"], input[type="number"] { width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background-color:#0f172a; color:var(--text); font-size:1rem; }
+        button { width:100%; padding:12px; border-radius:8px; border:none; background-color:var(--primary); color:#0f172a; font-weight:bold; font-size:1rem; cursor:pointer; }
+        button.secondary { background-color: var(--accent); color: #fff; margin-top:8px; }
+        .results { display:none; }
+        .result-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #334155; font-size:0.95rem; }
+        .result-item:last-child { border-bottom:none; }
+        .result-value { font-weight:bold; color:var(--primary); }
+        .guide-section h3 { color:var(--accent); margin-bottom:10px; font-size:1.1rem; }
+        .guide-section ul { padding-left:20px; color:var(--text-muted); font-size:0.9rem; line-height:1.6; }
+        .calibrate { display:none; }
+        .slider-row { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
+        .slider-row label { flex:1 0 180px; font-size:0.9rem; color:var(--text-muted); }
+        .slider-row input[type="range"] { flex:1 1 auto; }
+        .slider-value { width:70px; text-align:right; font-weight:bold; color:var(--primary); }
+        .profile-name { margin-bottom:10px; }
+        @media (max-width:600px){ .slider-row { flex-direction:column; align-items:flex-start; } .slider-value{ width:100%; text-align:left; } }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>Generador de Sensibilidad</h1>
-            <p>Configuración optimizada para Free Fire</p>
-        </header>
+<div class="container">
+    <header>
+        <h1>Generador de Sensibilidad</h1>
+        <p>Configuración optimizada para Free Fire — ahora con calibración y perfil</p>
+    </header>
 
-        <div class="card">
-            <div class="form-group">
-                <label for="device">Tipo de Dispositivo</label>
-                <select id="device">
-                    <option value="android-low">Android Gama Baja / Media</option>
-                    <option value="android-high">Android Gama Alta</option>
-                    <option value="ios">iPhone / iOS</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="playstyle">Estilo de Juego</label>
-                <select id="playstyle">
-                    <option value="rush">Rusher (Corta distancia / Movimiento rápido)</option>
-                    <option value="balanced">Equilibrado (Todo terreno)</option>
-                    <option value="precision">Precisión (Mediana / Larga distancia)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="sensiLevel">¿Qué tipo de sensi quieres?</label>
-                <select id="sensiLevel">
-                    <option value="baja">Sensi Baja</option>
-                    <option value="media" selected>Sensi Media</option>
-                    <option value="alta">Sensi Alta</option>
-                </select>
-            </div>
-
-            <button onclick="generarSensibilidad()">Generar Sensibilidad</button>
+    <div class="card">
+        <div class="form-group">
+            <label for="device">Tipo de Dispositivo</label>
+            <select id="device">
+                <option value="android-low">Android Gama Baja / Media</option>
+                <option value="android-high">Android Gama Alta</option>
+                <option value="ios">iPhone / iOS</option>
+            </select>
         </div>
 
-        <div class="card results" id="resultsCard">
-            <h3 style="margin-bottom: 15px; color: var(--primary);">Tus Valores Ideales</h3>
-            <div class="result-item"><span>General:</span> <span class="result-value" id="resGeneral">-</span></div>
-            <div class="result-item"><span>Mira Red Dot (Punto Rojo):</span> <span class="result-value" id="resRedDot">-</span></div>
-            <div class="result-item"><span>Mira 2X:</span> <span class="result-value" id="res2x">-</span></div>
-            <div class="result-item"><span>Mira 4X:</span> <span class="result-value" id="res4x">-</span></div>
-            <div class="result-item"><span>Mira Francotirador (AWM):</span> <span class="result-value" id="resSniper">-</span></div>
-            <div class="result-item"><span>Cámara (360):</span> <span class="result-value" id="resCamera">-</span></div>
+        <div class="form-group">
+            <label for="playstyle">Estilo de Juego</label>
+            <select id="playstyle">
+                <option value="rush">Rusher (Corta distancia / Movimiento rápido)</option>
+                <option value="balanced">Equilibrado (Todo terreno)</option>
+                <option value="precision">Precisión (Mediana / Larga distancia)</option>
+            </select>
         </div>
 
-        <div class="card guide-section">
-            <h3>Guía Rápida de Adaptación</h3>
-            <ul>
-                <li><strong>Prueba en Entrenamiento:</strong> No entres directo a clasificatoria. Pasa al menos 15 minutos en la isla de entrenamiento practicando levantar mira con el botón de disparo.</li>
-                <li><strong>Ajusta el botón de disparo:</strong> Se recomienda un tamaño entre 42% y 52%, posicionado en la parte baja de la pantalla para tener mayor recorrido al alzar la mira.</li>
-                <li><strong>Controla el DPI (Opcional):</strong> Si usas Android, un DPI entre 550 y 600 suele complementar muy bien sensibilidades altas sin perder estabilidad.</li>
-            </ul>
+        <div class="form-group">
+            <label for="sensiLevel">¿Qué tipo de sensi quieres?</label>
+            <select id="sensiLevel">
+                <option value="baja">Sensi Baja</option>
+                <option value="media" selected>Sensi Media</option>
+                <option value="alta">Sensi Alta</option>
+            </select>
         </div>
+
+        <button id="generateBtn">Generar Sensibilidad</button>
     </div>
 
-    <script>
-        function generarSensibilidad() {
-            const device = document.getElementById('device').value;
-            const playstyle = document.getElementById('playstyle').value;
-            const sensiLevel = document.getElementById('sensiLevel').value;
+    <div class="card results" id="resultsCard">
+        <h3 style="margin-bottom:8px; color:var(--primary);">Tus Valores Ideales <span id="profileNameDisplay" style="font-weight:normal; color:var(--text-muted); font-size:0.9rem; margin-left:8px;"></span></h3>
+        <div class="result-item"><span>General:</span> <span class="result-value" id="resGeneral">-</span></div>
+        <div class="result-item"><span>Mira Red Dot (Punto Rojo):</span> <span class="result-value" id="resRedDot">-</span></div>
+        <div class="result-item"><span>Mira 2X:</span> <span class="result-value" id="res2x">-</span></div>
+        <div class="result-item"><span>Mira 4X:</span> <span class="result-value" id="res4x">-</span></div>
+        <div class="result-item"><span>Mira Francotirador (AWM):</span> <span class="result-value" id="resSniper">-</span></div>
+        <div class="result-item"><span>Cámara (360):</span> <span class="result-value" id="resCamera">-</span></div>
+    </div>
 
-            // Base values (normalized 0-100)
-            let baseGeneral = 90;
-            let baseRedDot = 85;
-            let base2x = 88;
-            let base4x = 86;
-            let baseSniper = 50;
-            let baseCamera = 75;
+    <div class="card calibrate" id="calibrateCard">
+        <h3 style="margin-bottom:10px; color:var(--primary);">Calibrar y nombrar tu Sensi</h3>
+        <div class="form-group profile-name">
+            <label for="profileName">Nombre del perfil</label>
+            <input type="text" id="profileName" placeholder="Ej: MiSensiPro" />
+        </div>
 
-            // Ajustes por dispositivo
-            if (device === 'android-low') {
-                baseGeneral += 5;
-                baseRedDot += 4;
-            } else if (device === 'ios') {
-                baseGeneral -= 3;
-                baseRedDot -= 2;
-            }
+        <div id="slidersContainer">
+            <!-- slider rows will be populated dynamically -->
+        </div>
 
-            // Ajustes por estilo de juego
-            if (playstyle === 'rush') {
-                baseGeneral = Math.min(100, baseGeneral + 6);
-                baseRedDot = Math.min(100, baseRedDot + 5);
-            } else if (playstyle === 'precision') {
-                baseGeneral = Math.max(0, baseGeneral - 8);
-                baseRedDot = Math.max(0, baseRedDot - 6);
-                base4x = Math.max(0, base4x - 4);
-            }
+        <button id="downloadBtn" class="secondary">Descargar perfil (.json)</button>
+    </div>
 
-            // Determine max range based on sensi level
-            // baja -> up to 100, media -> up to 150, alta -> up to 200
-            const maxRange = sensiLevel === 'alta' ? 200 : sensiLevel === 'media' ? 150 : 100;
+    <div class="card guide-section">
+        <h3>Guía Rápida de Adaptación</h3>
+        <ul>
+            <li><strong>Prueba en Entrenamiento:</strong> No entres directo a clasificatoria. Pasa al menos 15 minutos en la isla de entrenamiento practicando levantar mira con el botón de disparo.</li>
+            <li><strong>Ajusta el botón de disparo:</strong> Se recomienda un tamaño entre 42% y 52%, posicionado en la parte baja de la pantalla para tener mayor recorrido al alzar la mira.</li>
+            <li><strong>Controla el DPI (Opcional):</strong> Si usas Android, un DPI entre 550 y 600 suele complementar muy bien sensibilidades altas sin perder estabilidad.</li>
+        </ul>
+    </div>
+</div>
 
-            // Scale normalized base (0-100) to target range (0 - maxRange)
-            const outGeneral = Math.round((baseGeneral / 100) * maxRange);
-            const outRedDot = Math.round((baseRedDot / 100) * maxRange);
-            const out2x = Math.round((base2x / 100) * maxRange);
-            const out4x = Math.round((base4x / 100) * maxRange);
-            const outSniper = Math.round((baseSniper / 100) * maxRange);
-            const outCamera = Math.round((baseCamera / 100) * maxRange);
+<script>
+(function(){
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const calibrateCard = document.getElementById('calibrateCard');
+    const resultsCard = document.getElementById('resultsCard');
+    const slidersContainer = document.getElementById('slidersContainer');
+    const profileNameInput = document.getElementById('profileName');
+    const profileNameDisplay = document.getElementById('profileNameDisplay');
 
-            // Mostrar resultados
-            document.getElementById('resGeneral').innerText = outGeneral;
-            document.getElementById('resRedDot').innerText = outRedDot;
-            document.getElementById('res2x').innerText = out2x;
-            document.getElementById('res4x').innerText = out4x;
-            document.getElementById('resSniper').innerText = outSniper;
-            document.getElementById('resCamera').innerText = outCamera;
+    // Metrics definition
+    const metrics = [
+        { id: 'General', key: 'general' },
+        { id: 'Red Dot', key: 'redDot' },
+        { id: '2X', key: '2x' },
+        { id: '4X', key: '4x' },
+        { id: 'Sniper', key: 'sniper' },
+        { id: 'Camera', key: 'camera' }
+    ];
 
-            document.getElementById('resultsCard').style.display = 'block';
+    let currentValues = {};
+    let currentMax = 150;
+
+    function generarSensibilidad() {
+        const device = document.getElementById('device').value;
+        const playstyle = document.getElementById('playstyle').value;
+        const sensiLevel = document.getElementById('sensiLevel').value;
+
+        // Base values (normalized 0-100)
+        let base = {
+            general: 90,
+            redDot: 85,
+            '2x': 88,
+            '4x': 86,
+            sniper: 50,
+            camera: 75
+        };
+
+        // Ajustes por dispositivo
+        if (device === 'android-low') {
+            base.general += 5;
+            base.redDot += 4;
+        } else if (device === 'ios') {
+            base.general -= 3;
+            base.redDot -= 2;
         }
-    </script>
+
+        // Ajustes por estilo de juego
+        if (playstyle === 'rush') {
+            base.general = Math.min(100, base.general + 6);
+            base.redDot = Math.min(100, base.redDot + 5);
+        } else if (playstyle === 'precision') {
+            base.general = Math.max(0, base.general - 8);
+            base.redDot = Math.max(0, base.redDot - 6);
+            base['4x'] = Math.max(0, base['4x'] - 4);
+        }
+
+        // Determine max range based on sensi level
+        currentMax = sensiLevel === 'alta' ? 200 : sensiLevel === 'media' ? 150 : 100;
+
+        // Scale normalized base (0-100) to target range (0 - currentMax)
+        currentValues = {
+            general: Math.round((base.general / 100) * currentMax),
+            redDot: Math.round((base.redDot / 100) * currentMax),
+            '2x': Math.round((base['2x'] / 100) * currentMax),
+            '4x': Math.round((base['4x'] / 100) * currentMax),
+            sniper: Math.round((base.sniper / 100) * currentMax),
+            camera: Math.round((base.camera / 100) * currentMax)
+        };
+
+        // Update results UI
+        document.getElementById('resGeneral').innerText = currentValues.general;
+        document.getElementById('resRedDot').innerText = currentValues.redDot;
+        document.getElementById('res2x').innerText = currentValues['2x'];
+        document.getElementById('res4x').innerText = currentValues['4x'];
+        document.getElementById('resSniper').innerText = currentValues.sniper;
+        document.getElementById('resCamera').innerText = currentValues.camera;
+
+        resultsCard.style.display = 'block';
+
+        // Show calibrators
+        setupCalibrators(currentMax, currentValues);
+        calibrateCard.style.display = 'block';
+
+        // Reset profile name display
+        profileNameDisplay.innerText = '';
+    }
+
+    function setupCalibrators(maxRange, values) {
+        slidersContainer.innerHTML = '';
+        metrics.forEach(m => {
+            const key = m.key;
+            const value = values[key];
+
+            const row = document.createElement('div');
+            row.className = 'slider-row';
+
+            const label = document.createElement('label');
+            label.htmlFor = 'slider-' + key;
+            label.innerText = m.id + ':';
+
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.id = 'slider-' + key;
+            slider.min = 0;
+            slider.max = maxRange;
+            slider.value = value;
+
+            const valueSpan = document.createElement('div');
+            valueSpan.className = 'slider-value';
+            valueSpan.id = 'label-' + key;
+            valueSpan.innerText = value + ' / ' + maxRange;
+
+            // When sliding, update results and stored values
+            slider.addEventListener('input', () => {
+                const v = Number(slider.value);
+                currentValues[key] = v;
+                valueSpan.innerText = v + ' / ' + maxRange;
+                updateResultDisplay(key, v);
+            });
+
+            row.appendChild(label);
+            row.appendChild(slider);
+            row.appendChild(valueSpan);
+            slidersContainer.appendChild(row);
+        });
+    }
+
+    function updateResultDisplay(key, value) {
+        if (key === 'general') document.getElementById('resGeneral').innerText = value;
+        else if (key === 'redDot') document.getElementById('resRedDot').innerText = value;
+        else if (key === '2x') document.getElementById('res2x').innerText = value;
+        else if (key === '4x') document.getElementById('res4x').innerText = value;
+        else if (key === 'sniper') document.getElementById('resSniper').innerText = value;
+        else if (key === 'camera') document.getElementById('resCamera').innerText = value;
+    }
+
+    function descargarPerfil() {
+        const name = (profileNameInput.value || '').trim();
+        if (!name) {
+            alert('Ponle un nombre a tu perfil antes de descargar.');
+            profileNameInput.focus();
+            return;
+        }
+
+        const payload = {
+            name: name,
+            device: document.getElementById('device').value,
+            playstyle: document.getElementById('playstyle').value,
+            sensiLevel: document.getElementById('sensiLevel').value,
+            maxRange: currentMax,
+            values: currentValues,
+            generatedAt: new Date().toISOString()
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (name.replace(/[^a-z0-9_-]/gi, '_') || 'sensi_profile') + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        // Show name in header
+        profileNameDisplay.innerText = '— ' + name;
+    }
+
+    generateBtn.addEventListener('click', generarSensibilidad);
+    downloadBtn.addEventListener('click', descargarPerfil);
+
+})();
+</script>
+
 </body>
 </html>

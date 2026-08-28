@@ -201,6 +201,7 @@
             const playstyle = document.getElementById('playstyle').value;
             const sensiLevel = document.getElementById('sensiLevel').value;
 
+            // Base values (normalized 0-100)
             let baseGeneral = 90;
             let baseRedDot = 85;
             let base2x = 88;
@@ -222,35 +223,30 @@
                 baseGeneral = Math.min(100, baseGeneral + 6);
                 baseRedDot = Math.min(100, baseRedDot + 5);
             } else if (playstyle === 'precision') {
-                baseGeneral = Math.max(75, baseGeneral - 8);
-                baseRedDot = Math.max(70, baseRedDot - 6);
-                base4x = Math.max(70, base4x - 4);
+                baseGeneral = Math.max(0, baseGeneral - 8);
+                baseRedDot = Math.max(0, baseRedDot - 6);
+                base4x = Math.max(0, base4x - 4);
             }
 
-            // Ajustes por nivel de sensibilidad
-            if (sensiLevel === 'alta') {
-                baseGeneral = Math.min(100, baseGeneral + 8);
-                baseRedDot = Math.min(100, baseRedDot + 6);
-                base2x = Math.min(100, base2x + 5);
-                base4x = Math.min(100, base4x + 4);
-                baseSniper = Math.min(100, baseSniper + 6);
-                baseCamera = Math.min(100, baseCamera + 6);
-            } else if (sensiLevel === 'baja') {
-                baseGeneral = Math.max(40, baseGeneral - 8);
-                baseRedDot = Math.max(40, baseRedDot - 6);
-                base2x = Math.max(40, base2x - 5);
-                base4x = Math.max(40, base4x - 4);
-                baseSniper = Math.max(20, baseSniper - 6);
-                baseCamera = Math.max(30, baseCamera - 6);
-            }
+            // Determine max range based on sensi level
+            // baja -> up to 100, media -> up to 150, alta -> up to 200
+            const maxRange = sensiLevel === 'alta' ? 200 : sensiLevel === 'media' ? 150 : 100;
+
+            // Scale normalized base (0-100) to target range (0 - maxRange)
+            const outGeneral = Math.round((baseGeneral / 100) * maxRange);
+            const outRedDot = Math.round((baseRedDot / 100) * maxRange);
+            const out2x = Math.round((base2x / 100) * maxRange);
+            const out4x = Math.round((base4x / 100) * maxRange);
+            const outSniper = Math.round((baseSniper / 100) * maxRange);
+            const outCamera = Math.round((baseCamera / 100) * maxRange);
 
             // Mostrar resultados
-            document.getElementById('resGeneral').innerText = Math.round(baseGeneral);
-            document.getElementById('resRedDot').innerText = Math.round(baseRedDot);
-            document.getElementById('res2x').innerText = Math.round(base2x);
-            document.getElementById('res4x').innerText = Math.round(base4x);
-            document.getElementById('resSniper').innerText = Math.round(baseSniper);
-            document.getElementById('resCamera').innerText = Math.round(baseCamera);
+            document.getElementById('resGeneral').innerText = outGeneral;
+            document.getElementById('resRedDot').innerText = outRedDot;
+            document.getElementById('res2x').innerText = out2x;
+            document.getElementById('res4x').innerText = out4x;
+            document.getElementById('resSniper').innerText = outSniper;
+            document.getElementById('resCamera').innerText = outCamera;
 
             document.getElementById('resultsCard').style.display = 'block';
         }

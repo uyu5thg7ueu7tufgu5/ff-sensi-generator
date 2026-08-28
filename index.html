@@ -142,7 +142,7 @@
         { id: 'Camera', key: 'camera' }
     ];
 
-    // Presets: wide variety across ranges
+    // Presets: expanded variety across ranges
     const presets = [
         { name: 'Veloz_A180', sensiLevel: 'alta', device: 'android-high', playstyle:'rush', values:{ general:180, redDot:170, '2x':160, '4x':150, sniper:120, camera:180 }, max:200 },
         { name: 'Equilibrada_M135', sensiLevel: 'media', device: 'android-low', playstyle:'balanced', values:{ general:135, redDot:128, '2x':132, '4x':126, sniper:75, camera:110 }, max:150 },
@@ -156,7 +156,20 @@
         { name: 'Smooth_M110', sensiLevel: 'media', device: 'ios', playstyle:'balanced', values:{ general:110, redDot:100, '2x':105, '4x':98, sniper:65, camera:115 }, max:150 },
         { name: 'Sniper_L70', sensiLevel: 'baja', device: 'ios', playstyle:'precision', values:{ general:70, redDot:60, '2x':55, '4x':58, sniper:70, camera:50 }, max:100 },
         { name: 'Clutch_A170', sensiLevel: 'alta', device: 'android-high', playstyle:'balanced', values:{ general:170, redDot:160, '2x':150, '4x':145, sniper:120, camera:160 }, max:200 },
-        { name: 'MobilePro_M150', sensiLevel: 'media', device: 'android-high', playstyle:'rush', values:{ general:150, redDot:140, '2x':142, '4x':135, sniper:90, camera:150 }, max:150 }
+        { name: 'MobilePro_M150', sensiLevel: 'media', device: 'android-high', playstyle:'rush', values:{ general:150, redDot:140, '2x':142, '4x':135, sniper:90, camera:150 }, max:150 },
+        { name: 'Micro_L20', sensiLevel: 'baja', device: 'android-low', playstyle:'precision', values:{ general:20, redDot:18, '2x':15, '4x':12, sniper:25, camera:18 }, max:100 },
+        { name: 'Swipe_L35', sensiLevel: 'baja', device: 'android-low', playstyle:'rush', values:{ general:35, redDot:30, '2x':28, '4x':25, sniper:20, camera:40 }, max:100 },
+        { name: 'Balanced_L95', sensiLevel: 'baja', device: 'ios', playstyle:'balanced', values:{ general:95, redDot:88, '2x':90, '4x':85, sniper:70, camera:92 }, max:100 },
+        { name: 'Hybrid_M100', sensiLevel: 'media', device: 'android-low', playstyle:'balanced', values:{ general:100, redDot:95, '2x':98, '4x':90, sniper:60, camera:100 }, max:150 },
+        { name: 'Aggro_A175', sensiLevel: 'alta', device: 'android-high', playstyle:'rush', values:{ general:175, redDot:165, '2x':158, '4x':152, sniper:125, camera:175 }, max:200 },
+        { name: 'Precisionist_H180', sensiLevel: 'alta', device: 'ios', playstyle:'precision', values:{ general:180, redDot:170, '2x':160, '4x':150, sniper:150, camera:160 }, max:200 },
+        { name: 'Comfort_M130', sensiLevel: 'media', device: 'ios', playstyle:'balanced', values:{ general:130, redDot:120, '2x':125, '4x':118, sniper:80, camera:130 }, max:150 },
+        { name: 'Reactive_L45', sensiLevel: 'baja', device: 'android-low', playstyle:'rush', values:{ general:45, redDot:40, '2x':38, '4x':35, sniper:30, camera:50 }, max:100 },
+        { name: 'Snappy_H200', sensiLevel: 'alta', device: 'android-high', playstyle:'rush', values:{ general:200, redDot:195, '2x':190, '4x':180, sniper:150, camera:195 }, max:200 },
+        { name: 'Tactical_M145', sensiLevel: 'media', device: 'android-high', playstyle:'precision', values:{ general:145, redDot:138, '2x':140, '4x':132, sniper:95, camera:145 }, max:150 },
+        { name: 'SlowSwipe_L30', sensiLevel: 'baja', device: 'ios', playstyle:'balanced', values:{ general:30, redDot:28, '2x':25, '4x':22, sniper:20, camera:35 }, max:100 },
+        { name: 'Edge_A195', sensiLevel: 'alta', device: 'android-high', playstyle:'precision', values:{ general:195, redDot:185, '2x':178, '4x':170, sniper:145, camera:190 }, max:200 },
+        { name: 'ComfortLow_M105', sensiLevel: 'media', device: 'android-low', playstyle:'balanced', values:{ general:105, redDot:98, '2x':100, '4x':95, sniper:68, camera:105 }, max:150 }
     ];
 
     let currentValues = {};

@@ -46,7 +46,7 @@
 <div class="container">
     <header>
         <h1>Generador de Sensibilidad</h1>
-        <p>Configuración optimizada para Free Fire — ahora con calibración y perfil</p>
+        <p>Configuración optimizada para Free Fire — presets y calibración</p>
     </header>
 
     <div class="card">
@@ -74,6 +74,13 @@
                 <option value="baja">Sensi Baja</option>
                 <option value="media" selected>Sensi Media</option>
                 <option value="alta">Sensi Alta</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="presetSelect">Presets (carga rápido)</label>
+            <select id="presetSelect">
+                <option value="">-- Elige un preset --</option>
             </select>
         </div>
 
@@ -123,6 +130,7 @@
     const slidersContainer = document.getElementById('slidersContainer');
     const profileNameInput = document.getElementById('profileName');
     const profileNameDisplay = document.getElementById('profileNameDisplay');
+    const presetSelect = document.getElementById('presetSelect');
 
     // Metrics definition
     const metrics = [
@@ -134,8 +142,61 @@
         { id: 'Camera', key: 'camera' }
     ];
 
+    // Presets: wide variety across ranges
+    const presets = [
+        { name: 'Veloz_A180', sensiLevel: 'alta', device: 'android-high', playstyle:'rush', values:{ general:180, redDot:170, '2x':160, '4x':150, sniper:120, camera:180 }, max:200 },
+        { name: 'Equilibrada_M135', sensiLevel: 'media', device: 'android-low', playstyle:'balanced', values:{ general:135, redDot:128, '2x':132, '4x':126, sniper:75, camera:110 }, max:150 },
+        { name: 'Francotiro_L90', sensiLevel: 'baja', device: 'ios', playstyle:'precision', values:{ general:90, redDot:80, '2x':70, '4x':72, sniper:90, camera:60 }, max:100 },
+        { name: 'Controlada_M120', sensiLevel: 'media', device: 'android-low', playstyle:'balanced', values:{ general:120, redDot:110, '2x':115, '4x':105, sniper:70, camera:120 }, max:150 },
+        { name: 'Precisa_H160', sensiLevel: 'alta', device: 'ios', playstyle:'precision', values:{ general:160, redDot:150, '2x':140, '4x':130, sniper:110, camera:150 }, max:200 },
+        { name: 'Viper_A200', sensiLevel: 'alta', device: 'android-high', playstyle:'rush', values:{ general:200, redDot:190, '2x':180, '4x':170, sniper:140, camera:190 }, max:200 },
+        { name: 'SteadyAim_M140', sensiLevel: 'media', device: 'android-high', playstyle:'balanced', values:{ general:140, redDot:130, '2x':135, '4x':125, sniper:85, camera:140 }, max:150 },
+        { name: 'LowSwipe_L60', sensiLevel: 'baja', device: 'android-low', playstyle:'rush', values:{ general:60, redDot:55, '2x':50, '4x':48, sniper:40, camera:65 }, max:100 },
+        { name: 'Flick_H190', sensiLevel: 'alta', device: 'android-high', playstyle:'rush', values:{ general:190, redDot:180, '2x':175, '4x':165, sniper:130, camera:185 }, max:200 },
+        { name: 'Smooth_M110', sensiLevel: 'media', device: 'ios', playstyle:'balanced', values:{ general:110, redDot:100, '2x':105, '4x':98, sniper:65, camera:115 }, max:150 },
+        { name: 'Sniper_L70', sensiLevel: 'baja', device: 'ios', playstyle:'precision', values:{ general:70, redDot:60, '2x':55, '4x':58, sniper:70, camera:50 }, max:100 },
+        { name: 'Clutch_A170', sensiLevel: 'alta', device: 'android-high', playstyle:'balanced', values:{ general:170, redDot:160, '2x':150, '4x':145, sniper:120, camera:160 }, max:200 },
+        { name: 'MobilePro_M150', sensiLevel: 'media', device: 'android-high', playstyle:'rush', values:{ general:150, redDot:140, '2x':142, '4x':135, sniper:90, camera:150 }, max:150 }
+    ];
+
     let currentValues = {};
     let currentMax = 150;
+
+    // populate preset select
+    function populatePresets(){
+        presets.forEach((p, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.innerText = p.name;
+            presetSelect.appendChild(opt);
+        });
+    }
+
+    function applyPresetByIndex(idx){
+        const p = presets[idx];
+        if(!p) return;
+        // set controls
+        document.getElementById('sensiLevel').value = p.sensiLevel;
+        document.getElementById('device').value = p.device || document.getElementById('device').value;
+        document.getElementById('playstyle').value = p.playstyle || document.getElementById('playstyle').value;
+
+        currentMax = p.max;
+        currentValues = Object.assign({}, p.values);
+
+        // update results display
+        document.getElementById('resGeneral').innerText = currentValues.general;
+        document.getElementById('resRedDot').innerText = currentValues.redDot;
+        document.getElementById('res2x').innerText = currentValues['2x'];
+        document.getElementById('res4x').innerText = currentValues['4x'];
+        document.getElementById('resSniper').innerText = currentValues.sniper;
+        document.getElementById('resCamera').innerText = currentValues.camera;
+
+        resultsCard.style.display = 'block';
+        setupCalibrators(currentMax, currentValues);
+        calibrateCard.style.display = 'block';
+        profileNameInput.value = p.name;
+        profileNameDisplay.innerText = '— ' + p.name;
+    }
 
     function generarSensibilidad() {
         const device = document.getElementById('device').value;
@@ -283,8 +344,16 @@
         profileNameDisplay.innerText = '— ' + name;
     }
 
+    // wire events
     generateBtn.addEventListener('click', generarSensibilidad);
     downloadBtn.addEventListener('click', descargarPerfil);
+    presetSelect.addEventListener('change', (e) => {
+        const idx = e.target.value;
+        if(idx !== '') applyPresetByIndex(Number(idx));
+    });
+
+    // init
+    populatePresets();
 
 })();
 </script>
